@@ -1,0 +1,14 @@
+#!/usr/bin/env ruby
+
+require "fileutils"
+
+ROOT_PATH = File.expand_path("..", __dir__)
+
+def system!(*args)
+  system(*args) || abort("== Command #{args} failed ==")
+end
+
+FileUtils.chdir ROOT_PATH do
+  system! "bundle check" unless system("bundle check")
+  system! "bin/rails db:prepare"
+end
