@@ -1,0 +1,42 @@
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand" href="/">atelier<span>.</span></a>
+      <a class="contact-link" href="mailto:bonjour@atelier.fr">Parlons-nous <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <div class="hero-content">
+      <p class="eyebrow">Studio créatif indépendant · Paris</p>
+      <h1 id="hero-title">Les idées prennent<br>forme <em>ici.</em></h1>
+      <p class="intro">Nous imaginons des identités et des expériences digitales pour les marques qui veulent faire la différence.</p>
+      <a class="button" href="#expertises">Découvrir le studio <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <div class="orb orb-large" aria-hidden="true"></div>
+    <div class="orb orb-small" aria-hidden="true"></div>
+  </section>
+
+  <section id="expertises" class="expertises" aria-labelledby="expertises-title">
+    <p class="eyebrow">Ce que nous faisons</p>
+    <div class="section-heading">
+      <h2 id="expertises-title">Du sens,<br>dans chaque détail.</h2>
+      <p>De la stratégie à la réalisation, nous construisons des univers singuliers qui donnent envie d'être regardés.</p>
+    </div>
+
+    <div class="services">
+      <% @projects.each_with_index do |project, index| %>
+        <article class="service">
+          <span class="service-number">0<%= index + 1 %></span>
+          <h3><%= project[:title] %></h3>
+          <p><%= project[:detail] %></p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </article>
+      <% end %>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <%= Date.current.year %> Atelier</p>
+    <p>Fait avec soin, à Paris.</p>
+  </footer>
+</main>
